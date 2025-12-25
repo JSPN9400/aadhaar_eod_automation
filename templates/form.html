@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Aadhaar EOD Submission</title>
+<style>
+body{font-family:Arial;background:#f2f4f7}
+.card{width:380px;margin:40px auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+label{font-size:14px;margin-top:10px;display:block}
+select,input,button{width:100%;padding:8px;margin-top:5px}
+input[readonly]{background:#eee}
+button{margin-top:15px;background:#0066cc;color:#fff;border:none}
+.footer{text-align:center;font-size:8px;margin-top:12px;color:#777}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>Aadhaar EOD Submission</h2>
+<form method="POST" action="/submit" enctype="multipart/form-data">
+<label>Select District</label>
+<select id="district" name="district" required>
+<option value="">-- Select District --</option>
+{% for d in districts %}
+<option value="{{ d }}">{{ d }}</option>
+{% endfor %}
+</select>
+<label>Operator ID</label>
+<select id="operator_id" name="operator_id" required>
+<option value="">-- Select Operator ID --</option>
+</select>
+<label>Operator Name</label>
+<input type="text" id="operator_name" name="operator_name" readonly>
+<label>EOD HTML File Upload</label>
+<input type="file" name="eod_file" accept=".html" required>
+<button type="submit">Submit EOD</button>
+</form>
+<div class="footer">This system developed by JSPN</div>
+</div>
+<script>
+const district=document.getElementById("district");
+const opId=document.getElementById("operator_id");
+const opName=document.getElementById("operator_name");
+
+district.addEventListener("change",()=>{
+ opId.innerHTML="<option>Loading...</option>";
+ opName.value="";
+ fetch(`/get_operators/${district.value}`)
+ .then(r=>r.json())
+ .then(data=>{
+  opId.innerHTML="<option value=''>-- Select Operator ID --</option>";
+  data.forEach(o=>{
+   let opt=document.createElement("option");
+   opt.value=o.OperatorID;
+   opt.text=o.OperatorID;
+   opt.dataset.name=o.OperatorName;
+   opId.appendChild(opt);
+  });
+ });
+});
+
+opId.addEventListener("change",()=>{
+ let sel=opId.options[opId.selectedIndex];
+ opName.value=sel.dataset.name||"";
+});
+</script>
+</body>
+</html>

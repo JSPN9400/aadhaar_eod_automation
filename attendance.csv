@@ -1,0 +1,12 @@
+"Report : Total Attendance",,,,,,,,,,
+
+"Date","Operator ID","Operator Name","SI Name","District","Time IN","Time IN Lat Lng","Time Out","Time Out Lat Lng","Attendance Status","Leave Status"
+"2025-12-25","UPSIL43104","kapil Dev Singh","Computer LAB","GONDA","","","","","ABSENT","CL"
+"2025-12-25","UPSIL74103","Vinay Pratap","Computer LAB","KANNAUJ","","","","","ABSENT",""
+"2025-12-25","UPSIL74102","Shivam Kumar ","Computer LAB","KANNAUJ","","","","","ABSENT",""
+"2025-12-25","UPSIL43100","Ajay Verma","Computer LAB","GONDA","","","","","ABSENT",""
+"2025-12-25","UPSIL56101","Suryabali Sahni","Computer LAB","MAHARAJGANJ","","","","","ABSENT",""
+"2025-12-25","UPSIL56102","Jeetendra Kumar","Computer LAB","MAHARAJGANJ","","","","","ABSENT",""
+"2025-12-25","UPSIL43101","Chandra Kesh","Computer LAB","GONDA","","","","","ABSENT",""
+"2025-12-25","UPSIL56103","Shivshankar Gupt","Computer LAB","MAHARAJGANJ","","","","","ABSENT",""
+"2025-12-25","UPSIL43105","Anuj Kumar","Computer LAB","GONDA","","","","","ABSENT",""
